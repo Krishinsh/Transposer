@@ -32,7 +32,15 @@ def choose_model_size(ram_gigabytes):
     if ram_gigabytes < 32:
         return "medium"
     return "large-v3"
-
+def choose_file():
+    Tk().withdraw()
+    return filedialog.askopenfilename(
+        title="Choose an audio or video file",
+        filetypes=[
+            ("Audio and video", ("*.mp3", "*.wav", "*.m4a", "*.flac", "*.mp4", "*.mov", "*.mkv", "*.webm")),
+            ("All files", "*"),
+        ],
+    )
 def detect_cuda():
     return ctranslate2.get_cuda_device_count()>0
 def main():
@@ -53,12 +61,9 @@ def main():
     print(f"Loading Whisper model '{model_size}' on {device} ({compute_type})...")
     whisper_model = WhisperModel(model_size, device=device, compute_type=compute_type)
     print("Model loaded.")
-    path_to_file=path_to_file = filedialog.askopenfilename(
-    title="Choose an audio or video file",
-    filetypes=[("Audio and video", "*.mp3 *.wav *.m4a *.flac *.mp4 *.mov *.mkv *.webm")],
-)
+    path_to_file=choose_file()
     segments, info = whisper_model.transcribe(path_to_file)
-    
+
     for segment in segments:
         print(f"[{segment.start:.2f}s -> {segment.end:.2f}s] {segment.text}")
 
