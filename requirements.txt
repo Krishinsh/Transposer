@@ -3,6 +3,7 @@ av==13.1.0
 click==8.5.1
 ctranslate2==4.9.2
 faster-whisper==1.2.1
+av<16
 filelock==4.3.3
 flatbuffers==25.12.19
 fsspec==2026.9.0
